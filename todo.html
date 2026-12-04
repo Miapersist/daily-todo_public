@@ -801,14 +801,14 @@ var tasks = [];
 var groups = [];
 var trash = [];          /* v3 墓碑：{id, at} —— 删除记录随数据同步，避免多端复活 */
 var DEFAULT_GROUPS = [
-  {id:'g01',name:'需求调研',   pri:'高', note:'演示占位内容', collapsed:false},
-  {id:'g02',name:'产品规划',   pri:'高', note:'演示占位内容（示例1）', collapsed:false},
-  {id:'g03',name:'工具改进', pri:'高', note:'演示占位内容（示例3）', collapsed:false},
-  {id:'g04',name:'上线复盘', pri:'中', note:'演示占位内容（示例2）', collapsed:false},
-  {id:'g05',name:'文档编写', pri:'中', note:'skill、mac/idea、知识库、观自在、日报机器人', collapsed:false},
-  {id:'g06',name:'文档编写（示例38）',     pri:'中', note:'演示占位内容（示例5）', collapsed:false},
-  {id:'g07',name:'测试验收',     pri:'中', note:'演示占位内容（示例9）', collapsed:false},
-  {id:'g08',name:'上线复盘（示例37）',     pri:'中', note:'演示占位内容（示例4）', collapsed:false}
+  {id:'g01',name:'本周待办',   pri:'高', note:'示例内容', collapsed:false},
+  {id:'g02',name:'迭代计划',   pri:'高', note:'示例内容', collapsed:false},
+  {id:'g03',name:'本周待办', pri:'高', note:'示例内容', collapsed:false},
+  {id:'g04',name:'文档沉淀', pri:'中', note:'示例内容', collapsed:false},
+  {id:'g05',name:'临时事项', pri:'中', note:'skill、mac/idea、知识库、观自在、日报机器人', collapsed:false},
+  {id:'g06',name:'问题跟踪',     pri:'中', note:'示例内容', collapsed:false},
+  {id:'g07',name:'文档沉淀',     pri:'中', note:'示例内容', collapsed:false},
+  {id:'g08',name:'学习提升',     pri:'中', note:'示例内容', collapsed:false}
 ];
 var view = 'daily';
 var filter = 'all';
@@ -1212,7 +1212,7 @@ function ensureGroupDefs(){
   try{ localStorage.setItem(GROUP_DEF_KEY,'1'); }catch(e){}
 }
 
-/* 副业拆分：把仍散在「文档编写」与旧「副业」里的任务归位到三个项目分组。
+/* 副业拆分：把仍散在「临时事项」与旧「副业」里的任务归位到三个项目分组。
    幂等、按任务 id 精确迁移，并打 updatedAt —— 不打时间戳会被云端旧数据合并回原分组（g16 三条曾这样回退）。 */
 var BIZ_SPLIT_MAP={
   887:'g16a', 907:'g16a', 908:'g16a', 947:'g16a', 975:'g16a',
@@ -1754,22 +1754,22 @@ document.addEventListener('mousedown', function(e){
 function getDefaults() {
   var t=todayStr(),t2=addDays(t,1),sat=addDays(t,6-new Date().getDay()),sun=addDays(t,7-new Date().getDay());
   return [
-    {id:1,title:'整理用户反馈分类',detail:'演示占位内容（示例7）',day:t,priority:'高',type:'工作',blocking:null,completed:false},
-    {id:2,title:'跟进测试问题修复',detail:'演示占位内容（示例18）',day:t,priority:'高',type:'工作',blocking:null,completed:false},
-    {id:3,title:'整理操作手册目录',detail:'演示占位内容（示例11）',day:t,priority:'中',type:'工作',blocking:null,completed:false},
-    {id:4,title:'复盘上线问题清单',detail:'演示占位内容（示例19）',day:t,priority:'中',type:'工作',blocking:null,completed:false},
-    {id:5,title:'复核字段脱敏规则',detail:'演示占位内容（示例16）',day:t,priority:'中',type:'工作',blocking:'变更签字',completed:false},
-    {id:6,title:'更新产品路线图',detail:'演示占位内容（示例15）',day:t,priority:'中',type:'工作',blocking:'资源协调',completed:false},
-    {id:7,title:'确认审批流程节点',detail:'演示占位内容（示例24）',day:t,priority:'中',type:'工作',blocking:'邱科签字',completed:false},
-    {id:8,title:'更新接口文档',detail:'演示占位内容（示例34）',day:t,priority:'中',type:'工作',blocking:'金永改时间',completed:false},
-    {id:9,title:'核对页面交互细节',detail:'',day:t,priority:'低',type:'个人',blocking:null,completed:false},
+    {id:1,title:'确认灰度发布计划',detail:'示例内容',day:t,priority:'高',type:'工作',blocking:null,completed:false},
+    {id:2,title:'更新需求变更记录',detail:'示例内容',day:t,priority:'高',type:'工作',blocking:null,completed:false},
+    {id:3,title:'确认上线检查项',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:null,completed:false},
+    {id:4,title:'整理用户反馈分类',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:null,completed:false},
+    {id:5,title:'梳理异常场景处理',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:'变更签字',completed:false},
+    {id:6,title:'梳理消息通知规则',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:'资源协调',completed:false},
+    {id:7,title:'准备评审会议材料',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:'邱科签字',completed:false},
+    {id:8,title:'梳理工单流转状态',detail:'示例内容',day:t,priority:'中',type:'工作',blocking:'金永改时间',completed:false},
+    {id:9,title:'编写帮助中心文档',detail:'',day:t,priority:'低',type:'个人',blocking:null,completed:false},
     {id:10,title:'健身',detail:'',day:t,priority:'低',type:'个人',blocking:null,completed:false},
-    {id:11,title:'权限详设 / 报表蓝图',detail:'演示占位内容（示例28）',day:t2,priority:'高',type:'工作',blocking:null,completed:false},
-    {id:12,title:'换电表',detail:'演示占位内容（示例21）',day:t2,priority:'中',type:'个人',blocking:null,completed:false},
+    {id:11,title:'权限详设 / 报表蓝图',detail:'示例内容',day:t2,priority:'高',type:'工作',blocking:null,completed:false},
+    {id:12,title:'换电表',detail:'示例内容',day:t2,priority:'中',type:'个人',blocking:null,completed:false},
     {id:13,title:'配眼镜',detail:'',day:sat,priority:'低',type:'个人',blocking:null,completed:false},
-    {id:14,title:'梳理权限申请流程',detail:'下午',day:sat,priority:'低',type:'个人',blocking:null,completed:false},
-    {id:15,title:'看电影',detail:'演示占位内容（示例27）',day:sun,priority:'低',type:'个人',blocking:null,completed:false},
-    {id:16,title:'整理跨部门沟通记录',detail:'',day:null,priority:'低',type:'个人',blocking:null,completed:false},
+    {id:14,title:'整理季度规划草案',detail:'下午',day:sat,priority:'低',type:'个人',blocking:null,completed:false},
+    {id:15,title:'看电影',detail:'示例内容',day:sun,priority:'低',type:'个人',blocking:null,completed:false},
+    {id:16,title:'确认埋点上报方案',detail:'',day:null,priority:'低',type:'个人',blocking:null,completed:false},
     {id:17,title:'中级项目',detail:'',day:null,priority:'低',type:'个人',blocking:null,completed:false}
   ];
 }
@@ -2974,7 +2974,7 @@ function aiParseCommand(text){
 }
 
 /* --- 目标定位 --- */
-/* 标题归一：忽略【】括号、空格、标点与大小写，让「早间新闻10min」也能命中「确认报表取数范围」 */
+/* 标题归一：忽略【】括号、空格、标点与大小写，让「早间新闻10min」也能命中「编写产品操作说明」 */
 function aiNormTitle(s){
   return String(s||'').replace(/[【】\[\]（）()「」《》〈〉,，。.、:：;；!！?？'"“”'']/g,'').replace(/\s+/g,'').toLowerCase();
 }
@@ -4097,7 +4097,7 @@ window.W={
     aiSnapshot=null;
     saveTasks();
     for(var i=aiMsgs.length-1;i>=0;i--){ if(aiMsgs[i].undoable){ aiMsgs[i].undoable=false; break; } }
-    aiSay('演示占位内容（示例6）');
+    aiSay('已撤销，数据回到这一步之前。');
     render();
   },
   aiClearChat:function(){
